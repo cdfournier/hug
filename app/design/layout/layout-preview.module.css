@@ -1,0 +1,222 @@
+.preview {
+  --canvas: var(--preview-light-canvas);
+  --panel: var(--preview-light-panel);
+  --ink: var(--preview-light-ink);
+  --muted: var(--preview-light-muted);
+  --inverse: var(--preview-light-inverse);
+  --guide: var(--preview-light-guide);
+  --hug-color-surface-0: var(--canvas);
+  --hug-color-content-primary: var(--ink);
+  --hug-color-content-secondary: var(--muted);
+  --hug-color-content-inverse: var(--inverse);
+  --hug-color-separator-default: var(--muted);
+  --hug-color-action-primary-default: var(--guide);
+  --hug-color-focus-ring: var(--guide);
+  --hug-field-padding: 0.75rem;
+  background: var(--canvas);
+  color: var(--ink);
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.preview[data-hug-theme="dark"] {
+  --canvas: var(--preview-dark-canvas);
+  --panel: var(--preview-dark-panel);
+  --ink: var(--preview-dark-ink);
+  --muted: var(--preview-dark-muted);
+  --inverse: var(--preview-dark-inverse);
+  --guide: var(--preview-dark-guide);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .preview:not([data-hug-theme]) {
+    --canvas: var(--preview-dark-canvas);
+    --panel: var(--preview-dark-panel);
+    --ink: var(--preview-dark-ink);
+    --muted: var(--preview-dark-muted);
+    --inverse: var(--preview-dark-inverse);
+    --guide: var(--preview-dark-guide);
+    color-scheme: dark;
+  }
+}
+
+.toolbar {
+  align-items: center;
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hug-layout-gap);
+  justify-content: space-between;
+  padding: var(--hug-layout-gap) var(--hug-layout-margin-inline);
+}
+
+.toolbar h1 {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.toolbar p {
+  color: var(--muted);
+}
+
+.options,
+.options label {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.options {
+  gap: var(--hug-layout-gap);
+}
+
+.options label {
+  gap: 0.5rem;
+}
+
+.options select {
+  appearance: auto;
+  background: var(--canvas);
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.5rem;
+}
+
+.options input {
+  accent-color: var(--guide);
+}
+
+.options :focus-visible {
+  outline: 2px solid var(--guide);
+  outline-offset: 3px;
+}
+
+.canvas {
+  align-items: center;
+  flex: 1;
+  min-block-size: 22rem;
+  position: relative;
+}
+
+.canvas > .composition {
+  column-gap: inherit;
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 1rem;
+}
+
+.composition > .panel {
+  block-size: clamp(10rem, 48dvh, 30rem);
+}
+
+.nested {
+  padding: var(--hug-layout-gap);
+}
+
+.inset {
+  background: var(--canvas);
+  border-radius: 0.5rem;
+}
+
+.chatPreview {
+  block-size: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(21rem, 1fr);
+  min-block-size: min-content;
+}
+
+.chatCanvas {
+  align-items: stretch;
+  container: chat-preview / inline-size;
+  grid-template-rows: minmax(0, 1fr);
+  min-block-size: 0;
+  padding-block: var(--hug-layout-gap);
+  padding-block-end: max(var(--hug-layout-gap), env(safe-area-inset-bottom));
+}
+
+.chat {
+  display: grid;
+  gap: var(--hug-layout-gap);
+  grid-column: 1 / -1;
+  grid-template:
+    "stream" minmax(0, 1fr)
+    "composer" auto
+    / minmax(0, 1fr);
+}
+
+.chat > .panel {
+  min-inline-size: 0;
+  padding: var(--hug-layout-gap);
+}
+
+.chat h2 {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stream {
+  grid-area: stream;
+  overflow: auto;
+}
+
+.stream:focus-visible {
+  outline: 2px solid var(--guide);
+}
+
+.localHint {
+  color: var(--muted);
+}
+
+.messages {
+  display: grid;
+  gap: var(--hug-layout-gap);
+  padding-block-start: var(--hug-layout-gap);
+}
+
+.messages > li + li {
+  border-block-start: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  padding-block-start: var(--hug-layout-gap);
+}
+
+.composer {
+  align-self: start;
+  display: grid;
+  gap: 0.75rem;
+  grid-area: composer;
+}
+
+.composerForm {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+@container chat-preview (min-width: 48rem) {
+  .chat {
+    column-gap: inherit;
+    grid-template-areas: "composer stream";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+.guides {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.guides span {
+  background: color-mix(in srgb, var(--guide) 9%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--guide) 16%, transparent);
+  min-inline-size: 0;
+}

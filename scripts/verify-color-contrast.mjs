@@ -13,6 +13,9 @@ const checks = [
   { label: "content.primary on surface.0", foreground: "content.primary", background: "surface.0" },
   { label: "content.primary on surface.1", foreground: "content.primary", background: "surface.1" },
   { label: "content.secondary on surface.0", foreground: "content.secondary", background: "surface.0" },
+  { label: "content.secondary on surface.1", foreground: "content.secondary", background: "surface.1" },
+  { label: "focus ring on surface.0", foreground: "action.primary.default", background: "surface.0", minimum: 3 },
+  { label: "focus ring on surface.1", foreground: "action.primary.default", background: "surface.1", minimum: 3 },
   { label: "content.inverse on action.primary.default", foreground: "content.inverse", background: "action.primary.default" }
 ];
 
@@ -51,7 +54,7 @@ for (const [themeName, values] of Object.entries(themes)) {
     }
 
     const ratio = contrastRatio(foreground, background);
-    const passed = ratio >= 4.5;
+    const passed = ratio >= (check.minimum ?? 4.5);
     failed ||= !passed;
     console.log(`${passed ? "PASS" : "FAIL"} ${themeName.padEnd(5)} ${check.label}: ${ratio.toFixed(2)}:1`);
   }

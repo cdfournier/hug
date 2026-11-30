@@ -1,7 +1,8 @@
 # Typography
 
-**Status:** Draft v0.1 — role architecture defined; font families and exact
-values intentionally open.  
+**Status:** Draft v0.1 — role architecture defined and three provisional
+roles in the web preview. Font families and final values remain open.
+
 **Owns:** typographic roles, semantic use, hierarchy, scale policy,
 line-height bands, weight/tracking rules, readable measure, and web-adapter
 behavior.
@@ -180,6 +181,18 @@ they do not force all text through a React `Text` abstraction.
 The platform-neutral role names remain the source of intent. The exact web
 class name is an adapter detail, selected to avoid collision with application
 or third-party styles.
+
+The [web role stylesheet](../../src/design-system/typography.css) holds the
+preview mappings in one place:
+
+| Role | Size | Line height | Preview use |
+| --- | --- | --- | --- |
+| `type.body` | `1rem` | `1.6` | Message paragraphs and the text being composed |
+| `type.label` | `0.875rem` | `1.5` | Send and preview controls |
+| `type.metadata` | `0.875rem` | `1.35` | Speaker, timestamp, and preview context |
+
+Tailwind Preflight supplies form font inheritance in the base layer, so a
+role class can set the size and line height on a native control.
 
 ## 11. Deferred decisions
 

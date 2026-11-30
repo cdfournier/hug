@@ -1,0 +1,14 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--hug-layout-columns), minmax(0, 1fr));
+  padding-inline: var(--hug-layout-margin-inline);
+  row-gap: var(--hug-layout-gap);
+  /* Keep tracks usable if the available width cannot fit rem-sized gutters. */
+  column-gap: min(var(--hug-layout-gap), calc(100% / (var(--hug-layout-columns) + 1)));
+}
+
+.equalSplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hug-layout-gap);
+}

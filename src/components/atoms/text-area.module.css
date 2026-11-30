@@ -1,0 +1,22 @@
+.field {
+  background: var(--hug-color-surface-0, transparent);
+  border: 1px solid var(--hug-color-separator-default, transparent);
+  border-radius: 0.5rem;
+  color: inherit;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 6rem;
+  min-inline-size: 0;
+  padding: var(--hug-field-padding, 0);
+  resize: none;
+}
+
+.field::placeholder {
+  color: var(--hug-color-content-secondary, var(--ink-soft));
+  opacity: 1;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--hug-color-focus-ring, var(--blue));
+  outline-offset: 2px;
+}

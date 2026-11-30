@@ -1,0 +1,8 @@
+{
+  "format": "hug-layout-contract/v1",
+  "grid": {
+    "columns": 12,
+    "inlineMarginRem": 1,
+    "gapRem": 1
+  }
+}

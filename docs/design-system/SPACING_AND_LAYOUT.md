@@ -96,18 +96,61 @@ Initial role vocabulary:
 
 | Role | Job | Responsive? |
 | --- | --- | --- |
-| `layout.gutter.inline` | page or shell inline padding | yes |
+| `layout.gutter.inline` | page or shell inline padding, initially `space.4` | yes |
+| `layout.grid.gap` | space between page grid tracks, initially `space.4` | yes |
 | `layout.page.block` | page-level top/bottom rhythm | yes |
 | `layout.section.block` | separation between major sections | yes |
 | `layout.panel.padding` | interior padding for a major surface | sometimes |
 | `layout.cluster.gap` | separation of related peer groups | sometimes |
 | `layout.control.gap` | local relation between controls | normally no |
 
-No mapping values are selected yet. When the application shell is ready to
-consume them, each responsive role will map to existing `space.*` tokens—not
-new ad hoc measurements.
+The reference grid uses the two initial mappings above. The remaining roles
+will map to existing `space.*` tokens as the shell needs them.
 
 ## 6. Responsive composition
+
+### Default page grid
+
+Start with **12 equal fluid columns**, a **1rem margin** at each inline edge,
+and **1rem gaps**. The grid spans its container. A composition can choose its
+own column spans and readable maximum. The web grid caps the column gap at
+extremely narrow available widths so the tracks still fit with enlarged text.
+
+The [layout contract](../../design/tokens/layout.contract.json) holds the
+numbers used by the web preview at `/design/layout`. The preview shows a
+full-width panel, two equal panels, and an equal split nested in one panel.
+Each is empty, with optional column guides and the provisional light and dark
+surface colors.
+
+### Proportional rows and nesting
+
+An equal split divides the width left after its own gap. A nested split
+uses the available width inside its panel. Both stay side by side in the
+blank layout preview. Choose an explicit stack or wrap when actual content
+needs to reflow, using the space the row has available as the criterion.
+
+### Chat session reference
+
+The chat preview uses the page grid and `space.4` for panel padding. The
+composer and message stream sit in equal columns when the canvas has at
+least `48rem` of inline space. The composer starts at the leading edge.
+Below that provisional threshold, the message stream fills the space above
+the composer and scrolls within the layout. The composer occupies its own
+row at the bottom of the chat area. The message stream precedes it in the
+document order at every width. On very short viewports or with enlarged
+text, the page can scroll to keep both regions reachable.
+
+### Code and Figma alignment
+
+Use the repo’s token contracts as the review point for changes. In Figma,
+bind a reusable **Stretch** column guide to number variables for the column
+count, margin, and gutter. At the standard 16px reference root, the settings
+are **12 columns**, **16px margin**, and **16px gutter**. Bind the canvas and
+panel fills to matching Light and Dark color variables.
+
+When we pick up the Figma library, review the same narrow and wide reference
+frames in Figma and the browser. The browser is where we verify user font
+scaling and narrow-width overflow.
 
 ### Start fluid
 

@@ -7,14 +7,14 @@ type ActionButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function ActionButton({ children, className = "", variant = "secondary", ...props }: ActionButtonProps) {
   const variants = {
-    primary: "border-[var(--blue)] bg-[var(--blue)] text-white",
+    primary: "border-[var(--hug-color-action-primary-default,var(--blue))] bg-[var(--hug-color-action-primary-default,var(--blue))] text-[color:var(--hug-color-content-inverse,white)]",
     secondary: "border-[var(--line)] bg-[var(--panel)] text-[var(--foreground)]",
     ghost: "border-transparent bg-transparent text-[var(--ink-soft)]"
   };
 
   return (
     <button
-      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-3 text-sm font-semibold transition hover:brightness-95 ${variants[variant]} ${className}`}
+      className={`hug-type-label inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-3 font-semibold transition enabled:hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--hug-color-focus-ring,var(--blue))] disabled:opacity-50 ${variants[variant]} ${className}`}
       type="button"
       {...props}
     >

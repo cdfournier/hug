@@ -10,14 +10,17 @@ exploration values from `design/tokens/color.contract.json`:
 npm run tokens:contrast
 ```
 
-It fails if any required pair falls below the WCAG AA normal-text threshold of
-4.5:1.
+It checks normal text at 4.5:1 and the preview focus ring against both
+surfaces at 3:1. The preview currently uses the primary action color for focus.
 
 | Pair | Light | Dark | Requirement |
 | --- | ---: | ---: | ---: |
 | `content.primary` on `surface.0` | 17.43:1 | 17.43:1 | 4.5:1 |
 | `content.primary` on `surface.1` | 18.79:1 | 16.23:1 | 4.5:1 |
 | `content.secondary` on `surface.0` | 5.89:1 | 10.46:1 | 4.5:1 |
+| `content.secondary` on `surface.1` | 6.35:1 | 9.74:1 | 4.5:1 |
+| Focus ring on `surface.0` | 7.74:1 | 7.49:1 | 3:1 |
+| Focus ring on `surface.1` | 8.34:1 | 6.97:1 | 3:1 |
 | `content.inverse` on `action.primary.default` | 7.74:1 | 7.49:1 | 4.5:1 |
 
 These checks do not substitute for reviewing a real component in context.
