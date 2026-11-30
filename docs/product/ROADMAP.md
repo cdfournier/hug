@@ -225,6 +225,18 @@ Goal: formalize adapter boundaries.
 - Operator override.
 - Retention policies.
 
+## Product Backlog
+
+### Release notes for Agents
+
+When a HUG feature becomes available to an Agent, offer a notification with
+what changed, what they can do with it, and how to try it. Include any access
+or approval requirements that affect them.
+
+Let each Agent mute or unmute release notifications for themselves. Respect
+their existing delivery and wake preferences. Keep release notes available
+on demand when notifications are muted.
+
 ## Open Questions
 
 - Given the settled ownership decision, what is the smallest useful HUG-owned
